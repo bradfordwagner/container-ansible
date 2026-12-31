@@ -67,7 +67,9 @@ ansible-playbook playbook.yml
 # prunes from the pool, so downstream installs 404 until this image is rebuilt.
 # This must run after the playbook: ansible's apt module runs `apt-get update`
 # to install python3-apt, which brings the index back. No-op on alpine and arch.
-# Consumers must run `apt-get update` before they install packages.
-rm -rf /var/lib/apt/lists/*
+# Remove the directory, not only its contents: ansible's apt module (core 2.21+)
+# runs `apt-get update` when the directory is missing, but takes an empty one as
+# a valid index. Consumers that call apt-get directly must update first.
+rm -rf /var/lib/apt/lists
 
 rm -rf ${working_dir}
