@@ -33,10 +33,6 @@ debian_deps() {
     wget \
     rsync \
     git
-  # Ship no package index: a baked one names exact .deb versions that Debian
-  # prunes from the pool on the next point release, so downstream installs 404
-  # until this image is rebuilt. Consumers apt-get update against a live mirror.
-  rm -rf /var/lib/apt/lists/*
 }
 
 ${pkg_installer}_deps
@@ -66,4 +62,14 @@ bash -lc "which git"
 cd ${working_dir}
 ansible-galaxy install -r requirements.yml
 ansible-playbook playbook.yml
+
+# Ship no apt package index: a baked one names exact .deb versions that Debian
+# prunes from the pool, so downstream installs 404 until this image is rebuilt.
+# This must run after the playbook: ansible's apt module runs `apt-get update`
+# to install python3-apt, which brings the index back. No-op on alpine and arch.
+# Remove the directory, not only its contents: ansible's apt module (core 2.21+)
+# runs `apt-get update` when the directory is missing, but takes an empty one as
+# a valid index. Consumers that call apt-get directly must update first.
+rm -rf /var/lib/apt/lists
+
 rm -rf ${working_dir}
