@@ -8,6 +8,7 @@ set -ex
 alpine_deps() {
   # musl-dev: https://github.com/ocaml/opam-repository/issues/13718
     # py3-pip
+  apk upgrade --no-interactive --no-cache
   apk add  --no-interactive --no-cache \
     bash \
     gcc \
@@ -29,6 +30,7 @@ arch_deps() {
 
 debian_deps() {
   apt-get update
+  DEBIAN_FRONTEND=noninteractive apt-get upgrade --with-new-pkgs -y
   apt-get install -y \
     build-essential \
     wget \
