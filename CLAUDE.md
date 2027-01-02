@@ -7,7 +7,7 @@ Builds multi-arch Ansible container images on top of `ghcr.io/bradfordwagner/bas
 | File | Purpose |
 |---|---|
 | `config.yaml` | OS targets, archs, upstream base tag |
-| `install_ansible.sh` | Installs OS build deps, then `uv sync --frozen` into a venv at `/ansible_env` |
+| `install_ansible.sh` | Upgrades the base image's packages, installs OS build deps, then `uv sync --frozen` into a venv at `/ansible_env` |
 | `pyproject.toml` | `ansible` pin and `requires-python` range |
 | `uv.lock` | Locked `ansible` + `ansible-core` + transitive deps |
 | `.python-version` | Exact CPython uv downloads into `/opt/python` |
