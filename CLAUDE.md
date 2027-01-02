@@ -50,5 +50,9 @@ By hand, if the script did not run:
 
 - **Branch pushes** → `container-branches.yml` builds with `version=latest`
 - **Tag pushes** → `container-tags.yml` builds and pushes versioned + manifest
-- Both call `bradfordwagner/gh-template-lib/.github/workflows/custom.yml` (from gh-template-custom-image)
+- **Sundays 23:23 UTC** → `container_cron.yml` tags the next patch version of `main` and builds it, ahead of the daily
+  Renovate run that moves the consumers. Merged changes with no tag yet go out with it, as a
+  patch, so tag a minor or major change by hand before Sunday. It does not rebuild `latest`. If a build fails, use
+  "Re-run failed jobs"
+- All call `bradfordwagner/gh-template-lib/.github/workflows/custom.yml` (from gh-template-custom-image)
 - Watch runs: `gh run list --branch <branch> --limit 5`

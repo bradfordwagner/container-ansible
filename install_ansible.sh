@@ -23,7 +23,8 @@ arch_deps() {
     base-devel \
     wget \
     rsync \
-    git
+    git \
+    unzip
 }
 
 debian_deps() {
