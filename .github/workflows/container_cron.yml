@@ -1,0 +1,21 @@
+name: container-cron
+on:
+  schedule:
+    # Sundays 6:23pm EST (7:23pm EDT), so the new image is ready for Renovate's 07:37 UTC run
+    - cron: '23 23 * * 0'
+  workflow_dispatch: {}
+jobs:
+  tag:
+    uses: bradfordwagner/gh-template-lib/.github/workflows/cron_tag.yml@3b4f91e01bc70cf1cbba4dcd466000f4d4a5a0d1 # 0.4.0
+    permissions:
+      contents: write
+  container:
+    needs: tag
+    uses: bradfordwagner/gh-template-lib/.github/workflows/custom.yml@3b4f91e01bc70cf1cbba4dcd466000f4d4a5a0d1 # 0.4.0
+    permissions:
+      contents: read
+      packages: write
+    with:
+      version: ${{ needs.tag.outputs.version }}
+      # nobody is watching, so do not wait for a Mac that may be asleep
+      arc: 'off'
